@@ -18,8 +18,8 @@ interface Role {
 const ROLES: Role[] = [
   {
     title: "Frontend Engineer",
-    company: "Voyatek Group",
-    period: "Feb 2025 – Present",
+    company: "Gopaddi",
+    period: "Feb 2025 – Sep 2026",
     location: "Lagos, Nigeria (Hybrid)",
     type: "Full-time",
     current: true,

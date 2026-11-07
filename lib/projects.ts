@@ -24,6 +24,212 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "clearmed",
+    title: "ClearMed",
+    tagline: "A multi-role healthcare authorization and HMO claims platform",
+    description:
+      "A full-stack healthcare authorization platform connecting patients, hospitals, pharmacies, laboratories, and HMOs in one secure workflow — submit, review, approve, and fulfill medical authorizations with real-time coverage tracking.",
+    problem:
+      "Healthcare pre-authorizations between hospitals and HMOs traditionally rely on phone calls, emails, and fragmented portals — delaying patient care for days and leaving patients with no visibility into their coverage limits or claim status.",
+    role:
+      "I designed and built the platform end-to-end across 8 role-gated dashboards (Patient, Doctor, Hospital Admin, Pharmacy, Lab, HMO Staff, HMO Admin, System Admin), implementing the Prisma/PostgreSQL schema, NextAuth authentication with staff MFA and lockout protection, org-scoped RBAC with permission overrides, and AES-256-GCM field-level encryption at rest.",
+    year: "2025",
+    image: "/clearmed.svg",
+    technologies: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "NextAuth.js",
+      "Tailwind CSS",
+      "Radix UI",
+    ],
+    liveUrl: "https://github.com/Oluwasegun1/clearmed",
+    githubUrl: "https://github.com/Oluwasegun1/clearmed",
+    highlights: [
+      "Architected a 5-stage authorization lifecycle (Request → HMO Review → Line-Item Decision → Clinical Fulfillment → Automated Coverage Utilisation) across 8 distinct user roles",
+      "Built org-scoped RBAC with customizable role presets (Doctor, Pharmacist, Lab Tech, Claims Officer) and per-user permission grant/revoke overrides",
+      "Implemented AES-256-GCM field-level encryption at rest for sensitive PHI (patient membership numbers, clinical diagnosis notes, and supporting documents)",
+      "Hardened authentication with NextAuth JWT sessions, mandatory staff MFA, 5-attempt account lockout, endpoint rate limiting, and comprehensive security audit logging",
+    ],
+    decisions: [
+      {
+        title: "Line-item authorization & fulfillment model",
+        rationale:
+          "Instead of approving or rejecting an entire hospital visit as a single block, each requested service (consultation, lab test, medication, procedure) is modeled as an independent AuthorizationItem. HMO reviewers can approve urgent care while flagging specific imaging for more info, and pharmacy/lab staff fulfill only their respective approved items.",
+      },
+      {
+        title: "Application-layer AES-256-GCM encryption for PHI",
+        rationale:
+          "Database-level disk encryption doesn't protect sensitive fields from raw query exposure or log leaks. Encrypting patient membership numbers, diagnosis notes, and document references with AES-256-GCM (authenticated encryption with per-record IVs and auth tags) before Prisma writes ensures PHI stays ciphertext at rest.",
+      },
+      {
+        title: "Dual-layer RBAC (System UserRole + OrgMembership overrides)",
+        rationale:
+          "Edge middleware enforces coarse portal isolation (/personal, /hospital, /hmo, /admin) via JWT claims, while fine-grained action permissions (e.g., HOSP_APPROVE_REQUESTS, HMO_APPROVE_CLAIMS) are evaluated from org-scoped roles with per-member grant/revoke overrides.",
+      },
+    ],
+    results: [
+      "Unified 8 healthcare stakeholder roles (patients, doctors, hospital admins, pharmacists, lab techs, HMO reviewers, HMO admins, system admins) into a single connected platform",
+      "Automated real-time patient coverage calculation — deducting fulfilled service costs against annual Naira limits and coverage percentages immediately upon care delivery",
+      "Full security and compliance audit trail capturing login attempts, lockouts, MFA verifications, and every authorization state transition",
+    ],
+    featured: true,
+  },
+  {
+    slug: "linguaclass",
+    title: "LinguaClass",
+    tagline: "An AI lesson intelligence platform for live language teaching",
+    description:
+      "A Turborepo monorepo platform that turns live language tutoring sessions into structured, CEFR-aligned (A1–C2) learning records — combining LiveKit video classrooms, speech-to-text transcripts, and Gemini AI analysis with a teacher-in-the-loop review workflow.",
+    problem:
+      "During live 1-on-1 language lessons, teachers split their attention between keeping conversation flowing and scribbling down grammar slips or new vocabulary. Students leave class with scattered chat notes and quickly forget spoken corrections between sessions.",
+    role:
+      "I architected the Turborepo monorepo (@workspace/ui, @workspace/database, apps/web) and built the teacher and student portals, LiveKit video classroom integration, consent-gated recording pipeline, and Gemini Lesson Intelligence engine that extracts 8 structured learning dimensions for teacher verification.",
+    year: "2025",
+    image: "/linguaclass-2.tiff",
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Turborepo",
+      "Gemini AI",
+      "LiveKit",
+      "Prisma",
+      "Supabase",
+    ],
+    liveUrl: "https://github.com/Oluwasegun1/linguaclass",
+    githubUrl: "https://github.com/Oluwasegun1/linguaclass",
+    highlights: [
+      "Built a Gemini AI Lesson Intelligence pipeline that analyzes speaker-diarized lesson transcripts to extract CEFR-classified vocabulary (with IPA & context examples), grammar corrections, and targeted homework",
+      "Designed a 'Teacher-in-the-Loop' review workflow (SUGGESTED → ACCEPTED / EDITED / DISMISSED) so AI-extracted vocabulary and grammar rules only enter the student's knowledge bank after teacher approval",
+      "Integrated LiveKit WebRTC video classrooms with explicit per-participant ConsentRecord gating before session recording or transcription can start",
+      "Structured as a Turborepo monorepo with shared shadcn/ui design tokens (@workspace/ui) and a shared Prisma/PostgreSQL package (@workspace/database)",
+    ],
+    decisions: [
+      {
+        title: "Teacher-in-the-loop state machine (AI Proposes, Teacher Decides)",
+        rationale:
+          "Language pedagogy requires nuance that raw LLM output can miss. Every AI-generated grammar correction, vocabulary item, and assignment feedback draft is persisted with AIStatus = SUGGESTED and remains invisible to the student until the teacher accepts or edits it.",
+      },
+      {
+        title: "Consent-enforced recording & minor protection",
+        rationale:
+          "Session recordings and transcripts are gated at the application layer by a mandatory ConsentRecord per participant, with GuardianContact support for minor students and automated storage retention expiry.",
+      },
+      {
+        title: "Turborepo monorepo with shared packages",
+        rationale:
+          "Separating @workspace/database (Prisma schema & client) and @workspace/ui (components & CSS tokens) from the Next.js app keeps build caching fast and enforces clean boundaries between UI primitives and data access.",
+      },
+    ],
+    results: [
+      "Eliminated manual note-taking during live conversational tutoring while preserving 100% of spoken grammar corrections and CEFR-tagged vocabulary",
+      "Shipped an interactive multi-language live simulator (French B2, Spanish B1, German C1) demonstrating real-time transcript-to-intelligence synthesis",
+      "Unified courses, live video sessions, assignments, audio/written submissions, and 6-axis skill progress tracking (speaking, listening, reading, writing, grammar, vocabulary) in one platform",
+    ],
+    featured: true,
+  },
+  {
+    slug: "docmigration",
+    title: "DocMigration",
+    tagline: "A source-verified career migration & licensing hub for clinicians",
+    description:
+      "A Progressive Web App (PWA) and modular monolith helping Nigerian-trained and internationally trained doctors navigate international medical registration and immigration pathways, screen eligibility, track dependency-aware tasks, and plan costs — with every requirement traced to an official regulator source.",
+    problem:
+      "Doctors planning international licensing and migration face scattered, rapidly changing rules across medical councils and immigration authorities, relying on unverified word-of-mouth timelines that lead to costly exam or application mistakes.",
+    role:
+      "I designed and built the Next.js 16 modular monolith, data-driven Prisma/Supabase schema (30+ models), deterministic pathway screening engine, dependency-aware task planner, and offline-first IndexedDB caching and form autosave hooks optimized for intermittent mobile connections.",
+    year: "2025",
+    image: "/docmigration-2.tiff",
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Supabase",
+      "Prisma",
+      "TanStack Query",
+      "Zod",
+      "Playwright",
+    ],
+    liveUrl: "https://github.com/Oluwasegun1/docmigration",
+    githubUrl: "https://github.com/Oluwasegun1/docmigration",
+    highlights: [
+      "Enforced an 'Honest Certainty & Show the Source' architecture where <RequirementCard> structurally requires verification status, verified date, and an allow-listed official regulator URL before rendering",
+      "Built a deterministic pathway screening engine that evaluates clinician profiles against versioned pathway criteria (met | not_met | unknown) without hallucinated probabilities",
+      "Implemented dependency-aware migration plans (PlanTask with cycle prevention, irreversible-payment warnings, and non-destructive version upgrade proposals)",
+      "Engineered offline-first resilience with IndexedDB plan/requirement mirroring and debounced React Hook Form + Zod draft autosave for slow 4G connections",
+    ],
+    decisions: [
+      {
+        title: "Data-driven reference & regulatory versioning",
+        rationale:
+          "Countries, professions, profile schemas, and pathway rules live in immutable versioned database rows (PathwayVersion, ProfileSchema) rather than hardcoded UI conditionals — allowing new destination countries or professions to launch via data rows without code deploys.",
+      },
+      {
+        title: "Structural enforcement of 'Next Step First' & source citations",
+        rationale:
+          "Every primary screen renders at most one PrimaryAction button (verified by Playwright E2E assertions), and publishing is blocked at the service and database layers if a requirement lacks a regulator source from an approved domain.",
+      },
+      {
+        title: "IndexedDB offline mirror + Zod-validated autosave",
+        rationale:
+          "To support busy clinicians on mobile networks, saved plans and cached requirement snapshots mirror to IndexedDB with explicit staleness timestamps, while multi-step intake forms autosave locally and clear on sign-out.",
+      },
+    ],
+    results: [
+      "Delivered a strict-TypeScript modular monolith (Routes → Features → Services → Policies → Repositories) backed by Vitest unit tests and Playwright E2E quality gates",
+      "Shipped 8 interactive onboarding, eligibility, and waitlist flows dynamically driven by reference data for medical and allied health professions",
+      "Maintained a <150 KB gzipped initial JS performance budget using React Server Components by default",
+    ],
+  },
+  {
+    slug: "tifemedic",
+    title: "TifeMedic",
+    tagline: "A healthcare consulting & medical outreach agency platform",
+    description:
+      "A conversion-focused web platform for Nigeria's medical outreach and healthcare consulting agency — enabling corporate organizations, NGOs, and communities to scope, configure, and request turnkey medical missions, workplace wellness programs, and verified clinical staffing.",
+    problem:
+      "Organizations planning community medical outreaches or corporate wellness screenings struggled to scope clinical services, estimate beneficiary logistics, and coordinate licensed medical personnel without lengthy back-and-forth phone consultations.",
+    role:
+      "I designed and built the full-stack Next.js 16 platform, including the interactive 5-step outreach configurator (/plan-an-outreach), deep-linked service pre-selection, Resend transactional email dispatch pipeline, and Schema.org MedicalOrganization structured data for local SEO.",
+    year: "2025",
+    image: "/tifemedic.tiff",
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Resend",
+      "JSON-LD SEO",
+    ],
+    liveUrl: "https://tifemedic.com",
+    githubUrl: "https://github.com/Oluwasegun1/tifemedic",
+    highlights: [
+      "Built a 5-step interactive Medical Outreach Planner (/plan-an-outreach) capturing beneficiary scale, clinical service bundles, site logistics, and budget tiers",
+      "Implemented URL search-param deep linking (?service=...) from the 2×2 services bento grid directly into pre-configured outreach request steps",
+      "Integrated Resend API routes for formatted transactional email notifications to the clinical operations desk with inline error recovery",
+      "Engineered comprehensive technical SEO with Schema.org MedicalOrganization + MedicalProcedure JSON-LD graph, OpenGraph metadata, and custom scroll-reveal animations",
+    ],
+    decisions: [
+      {
+        title: "Progressive 5-step outreach configurator over a long static form",
+        rationale:
+          "Scoping a medical mission involves 15+ fields across contact info, event dates, beneficiary headcount, 7 clinical service modules, and site logistics. Breaking this into a 5-step wizard with a live review summary reduces form abandonment and produces structured briefs for the clinical team.",
+      },
+      {
+        title: "CSS + IntersectionObserver animations over heavy runtime libraries",
+        rationale:
+          "Using lightweight CSS keyframe animations and a custom AnimationProvider keeps bundle size minimal and ensures fast First Contentful Paint on mobile networks across Nigeria.",
+      },
+    ],
+    results: [
+      "Streamlined medical outreach intake into a structured 5-step digital workflow with automated email dispatch to the operations team",
+      "Delivered rich Schema.org MedicalOrganization structured data and OpenGraph previews targeting healthcare consulting and corporate wellness searches in Nigeria",
+    ],
+  },
+  {
     slug: "goagent",
     title: "GoAgent",
     tagline: "A multi-vertical supplier dashboard for travel and hospitality",

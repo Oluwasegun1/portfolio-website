@@ -47,7 +47,7 @@ function ProjectImage({ project, priority }: { project: Project; priority?: bool
   );
 }
 
-/** Uniform project card — same size across all slots for a consistent grid */
+/** Uniform project card — stretched-link pattern so the GitHub button can live inside the card without nesting anchors */
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <motion.div
@@ -55,70 +55,64 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
-      className="group relative"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl glass-card"
     >
-      <Link
-        href={`/work/${project.slug}`}
-        className="focus-ring glass-card flex h-full flex-col overflow-hidden rounded-2xl transition-colors"
-      >
-        {/* Image: 16:9 keeps cards compact and consistent across the row */}
-        <div className="relative aspect-video w-full overflow-hidden">
-          <ProjectImage project={project} priority={index === 0} />
-          {project.featured && (
-            <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
-              Featured
+      {/* Image: 16:9 keeps cards compact and consistent across the row */}
+      <div className="relative aspect-video w-full shrink-0 overflow-hidden">
+        <ProjectImage project={project} priority={index === 0} />
+        {project.featured && (
+          <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+            Featured
+          </span>
+        )}
+      </div>
+
+      {/* Content */}
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-display text-lg font-bold leading-tight text-foreground transition-colors group-hover:text-primary">
+            <Link
+              href={`/work/${project.slug}`}
+              className="focus-ring rounded after:absolute after:inset-0 after:z-0 after:content-['']"
+            >
+              {project.title}
+            </Link>
+          </h3>
+          <ArrowUpRight
+            className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+            aria-hidden="true"
+          />
+        </div>
+        <p className="text-sm font-medium text-muted-foreground">{project.tagline}</p>
+        <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+          {project.description}
+        </p>
+        <div className="flex flex-wrap gap-1.5">
+          {project.technologies.slice(0, 4).map((tech) => (
+            <TechBadge key={tech} label={tech} />
+          ))}
+        </div>
+
+        {/* Footer pinned to the bottom; z-10 lifts it above the stretched card link */}
+        <div className="relative z-10 mt-auto flex items-center gap-2 border-t border-border pt-4">
+          {project.githubUrl && !project.privateNote ? (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+              aria-label={`View ${project.title} source on GitHub (opens in new tab)`}
+            >
+              <Github className="h-3.5 w-3.5" aria-hidden="true" />
+              GitHub
+            </a>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs text-muted-foreground">
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+              Private — company code
             </span>
           )}
         </div>
-
-        {/* Content */}
-        <div className="flex flex-1 flex-col justify-between gap-3 p-5">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-start justify-between gap-3">
-              <h3 className="font-display text-lg font-bold leading-tight text-foreground transition-colors group-hover:text-primary">
-                {project.title}
-              </h3>
-              {/* Arrow is decorative — the card itself is the interactive element */}
-              <ArrowUpRight
-                className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
-                aria-hidden="true"
-              />
-            </div>
-            <p className="text-sm font-medium text-muted-foreground">{project.tagline}</p>
-            <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-              {project.description}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {project.technologies.slice(0, 4).map((tech) => (
-              <TechBadge key={tech} label={tech} />
-            ))}
-          </div>
-
-          {/* GitHub / private indicator — shown outside the card Link so it's a separate click target */}
-        </div>
-      </Link>
-
-      {/* Source / private label — rendered outside the card Link so it's a separate interactive element */}
-      <div className="mt-2 flex items-center gap-2 px-1">
-        {project.githubUrl && !project.privateNote ? (
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
-            aria-label={`View ${project.title} source on GitHub (opens in new tab)`}
-          >
-            <Github className="h-3 w-3" aria-hidden="true" />
-            GitHub
-          </a>
-        ) : project.privateNote ? (
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1 text-xs text-muted-foreground">
-            <Lock className="h-3 w-3" aria-hidden="true" />
-            Private — company code
-          </span>
-        ) : null}
       </div>
     </motion.div>
   );

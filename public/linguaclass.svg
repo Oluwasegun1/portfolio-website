@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" fill="none">
+  <defs>
+    <linearGradient id="lcBg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1517" />
+      <stop offset="50%" stop-color="#0F1F22" />
+      <stop offset="100%" stop-color="#0B1517" />
+    </linearGradient>
+    <radialGradient id="lcGlow" cx="50%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="lcPanel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13262A" />
+      <stop offset="100%" stop-color="#0E1C1F" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#lcBg)" />
+  <rect width="1600" height="900" fill="url(#lcGlow)" />
+
+  <!-- Top Navbar -->
+  <rect x="80" y="44" width="1440" height="68" rx="16" fill="#0F1E21" stroke="#1E3A3F" stroke-width="1.5" />
+  <rect x="108" y="60" width="36" height="36" rx="10" fill="#0D9488" />
+  <text x="120" y="85" fill="#FFFFFF" font-family="Georgia, serif" font-size="22" font-weight="700">L</text>
+  <text x="156" y="84" fill="#F0FDFA" font-family="Georgia, serif" font-size="22" font-weight="700">Lingua<tspan fill="#2DD4BF">Class</tspan></text>
+  <text x="310" y="83" fill="#5EEAD4" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">AI LESSON INTELLIGENCE · CEFR A1–C2</text>
+
+  <!-- Language Switcher Pills -->
+  <rect x="1120" y="58" width="372" height="40" rx="10" fill="#091315" stroke="#1E3A3F" />
+  <rect x="1126" y="63" width="124" height="30" rx="7" fill="#132A2E" stroke="#2DD4BF" stroke-opacity="0.5" />
+  <text x="1144" y="83" fill="#2DD4BF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">🇫🇷 French (B2)</text>
+  <text x="1268" y="83" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">🇪🇸 Spanish (B1)</text>
+  <text x="1386" y="83" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">🇩🇪 German</text>
+
+  <!-- Left Panel: Live Audio & Synchronized Transcript -->
+  <rect x="80" y="140" width="600" height="700" rx="22" fill="url(#lcPanel)" stroke="#1E3A3F" stroke-width="1.5" />
+
+  <!-- Session Header -->
+  <circle cx="122" cy="184" r="18" fill="#0D9488" />
+  <path d="M116 184H128M122 178V190" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+  <text x="152" y="180" fill="#F0FDFA" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">Subjunctive Mood in Contemporary Discourse</text>
+  <text x="152" y="200" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Student: Julien Mercer · French B2 Upper Intermediate</text>
+  <rect x="562" y="168" width="90" height="28" rx="14" fill="#091315" stroke="#1E3A3F" />
+  <circle cx="578" cy="182" r="4" fill="#F43F5E" />
+  <text x="588" y="186" fill="#CBD5E1" font-family="monospace" font-size="11">REC 45:00</text>
+
+  <!-- Waveform Bar -->
+  <rect x="108" y="224" width="544" height="44" rx="10" fill="#091315" stroke="#1E3A3F" />
+  <circle cx="128" cy="246" r="5" fill="#F43F5E" />
+  <text x="142" y="251" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">LiveKit WebRTC + Synchronized Transcript</text>
+  <g fill="#2DD4BF">
+    <rect x="560" y="238" width="4" height="16" rx="2" />
+    <rect x="570" y="233" width="4" height="26" rx="2" />
+    <rect x="580" y="241" width="4" height="10" rx="2" />
+    <rect x="590" y="235" width="4" height="22" rx="2" />
+    <rect x="600" y="239" width="4" height="14" rx="2" />
+    <rect x="610" y="233" width="4" height="26" rx="2" />
+    <rect x="620" y="240" width="4" height="12" rx="2" />
+  </g>
+
+  <!-- Transcript Turn 1 -->
+  <rect x="108" y="290" width="544" height="110" rx="14" fill="#0B1618" stroke="#1E3A3F" />
+  <text x="128" y="318" fill="#2DD4BF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Teacher (You)</text>
+  <text x="598" y="318" fill="#64748B" font-family="monospace" font-size="12">04:12</text>
+  <text x="128" y="346" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="15">Bonjour Julien. Aujourd&apos;hui nous allons explorer le</text>
+  <text x="128" y="370" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="15">subjonctif passé dans un contexte formel.</text>
+
+  <!-- Transcript Turn 2 (With Correction) -->
+  <rect x="108" y="420" width="544" height="160" rx="14" fill="#102124" stroke="#2DD4BF" stroke-opacity="0.35" />
+  <text x="128" y="448" fill="#FBBF24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Julien Mercer (Student)</text>
+  <text x="598" y="448" fill="#64748B" font-family="monospace" font-size="12">04:28</text>
+  <text x="128" y="476" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15">D&apos;accord ! Bien que j&apos;ai eu des doutes au début, je</text>
+  <text x="128" y="500" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="15">pense avoir compris la règle générale.</text>
+  <rect x="128" y="520" width="504" height="42" rx="8" fill="#091315" stroke="#F43F5E" stroke-opacity="0.4" />
+  <circle cx="146" cy="541" r="5" fill="#FB7185" />
+  <text x="160" y="546" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Correction: &apos;aie eu&apos; (subjonctif passé requis après bien que)</text>
+
+  <!-- Transcript Turn 3 -->
+  <rect x="108" y="600" width="544" height="156" rx="14" fill="#0B1618" stroke="#1E3A3F" />
+  <text x="128" y="628" fill="#2DD4BF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Teacher (You)</text>
+  <text x="598" y="628" fill="#64748B" font-family="monospace" font-size="12">04:45</text>
+  <text x="128" y="656" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="15">Exactement. L&apos;auxiliaire exige le subjonctif : &apos;aie&apos;.</text>
+  <text x="128" y="680" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="15">C&apos;est une nuance fondamentale pour le niveau B2/C1.</text>
+  <rect x="128" y="698" width="504" height="40" rx="8" fill="#091315" stroke="#2DD4BF" stroke-opacity="0.35" />
+  <circle cx="146" cy="718" r="5" fill="#2DD4BF" />
+  <text x="160" y="723" fill="#5EEAD4" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Vocabulaire ciblé : fondamentale (adj. · B2)</text>
+
+  <text x="108" y="805" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="13">✓ ConsentRecord Verified · Speaker Diarization Active</text>
+
+  <!-- Right Panel: AI Lesson Intelligence & Teacher Review Hub -->
+  <rect x="710" y="140" width="810" height="700" rx="22" fill="url(#lcPanel)" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="1.5" />
+
+  <!-- Intelligence Header -->
+  <rect x="742" y="170" width="38" height="38" rx="10" fill="#0D9488" fill-opacity="0.25" stroke="#2DD4BF" stroke-opacity="0.4" />
+  <circle cx="761" cy="189" r="7" fill="#2DD4BF" />
+  <text x="794" y="186" fill="#F0FDFA" font-family="Georgia, serif" font-size="20" font-weight="700">AI Lesson Intelligence</text>
+  <text x="794" y="206" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Gemini 2.5 Flash · 8 Pedagogical Dimensions Extracted</text>
+
+  <!-- Tabs -->
+  <rect x="1150" y="168" width="338" height="40" rx="10" fill="#091315" stroke="#1E3A3F" />
+  <rect x="1155" y="173" width="110" height="30" rx="7" fill="#132A2E" />
+  <text x="1168" y="193" fill="#2DD4BF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Vocabulary (2)</text>
+  <text x="1280" y="193" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Corrections</text>
+  <text x="1368" y="193" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Summary</text>
+  <text x="1436" y="193" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Practice</text>
+
+  <!-- Vocab Cards Row -->
+  <rect x="742" y="236" width="362" height="190" rx="16" fill="#0B1618" stroke="#1E3A3F" />
+  <text x="768" y="274" fill="#F0FDFA" font-family="Georgia, serif" font-size="24" font-weight="700">Éphémère</text>
+  <text x="892" y="273" fill="#64748B" font-family="monospace" font-size="14">/e.fe.mɛʁ/</text>
+  <rect x="1044" y="254" width="38" height="24" rx="6" fill="#0D9488" fill-opacity="0.25" />
+  <text x="1054" y="271" fill="#2DD4BF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">B2</text>
+  <text x="768" y="310" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="500">Fleeting, lasting for a short time</text>
+  <line x1="768" y1="332" x2="1078" y2="332" stroke="#1E3A3F" />
+  <text x="768" y="362" fill="#94A3B8" font-family="Georgia, serif" font-style="italic" font-size="14">&ldquo;Une beauté particulièrement éphémère</text>
+  <text x="768" y="384" fill="#94A3B8" font-family="Georgia, serif" font-style="italic" font-size="14">qui émeut les promeneurs.&rdquo;</text>
+
+  <rect x="1126" y="236" width="362" height="190" rx="16" fill="#0B1618" stroke="#1E3A3F" />
+  <text x="1152" y="274" fill="#F0FDFA" font-family="Georgia, serif" font-size="24" font-weight="700">Inéluctable</text>
+  <text x="1296" y="273" fill="#64748B" font-family="monospace" font-size="14">/i.ne.lyk.tabl/</text>
+  <rect x="1428" y="254" width="38" height="24" rx="6" fill="#0D9488" fill-opacity="0.25" />
+  <text x="1438" y="271" fill="#2DD4BF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">C1</text>
+  <text x="1152" y="310" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="500">Inevitable, inescapable</text>
+  <line x1="1152" y1="332" x2="1462" y2="332" stroke="#1E3A3F" />
+  <text x="1152" y="362" fill="#94A3B8" font-family="Georgia, serif" font-style="italic" font-size="14">&ldquo;L&apos;évolution des usages linguistiques</text>
+  <text x="1152" y="384" fill="#94A3B8" font-family="Georgia, serif" font-style="italic" font-size="14">est un processus inéluctable.&rdquo;</text>
+
+  <!-- Grammar Correction Card -->
+  <rect x="742" y="448" width="746" height="174" rx="16" fill="#0B1618" stroke="#1E3A3F" />
+  <text x="768" y="482" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1">EXTRACTED GRAMMAR CORRECTION</text>
+  <text x="768" y="516" fill="#FB7185" font-family="system-ui, -apple-system, sans-serif" font-size="16" text-decoration="line-through">✗ &ldquo;Bien que j&apos;ai eu des doutes...&rdquo;</text>
+  <text x="1120" y="516" fill="#34D399" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">✓ &ldquo;Bien que j&apos;aie eu des doutes...&rdquo;</text>
+  <text x="768" y="554" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="14">Rule: Conjunctions of concession like &apos;bien que&apos; require the subjunctive auxiliary (&apos;aie&apos; rather than &apos;ai&apos;).</text>
+  <text x="768" y="582" fill="#5EEAD4" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Assigned Practice: Transform 5 indicative opinion clauses into &apos;bien que + subjonctif&apos; formulations.</text>
+
+  <!-- Teacher-in-the-Loop Verification Bar -->
+  <rect x="742" y="648" width="746" height="156" rx="16" fill="#091315" stroke="#2DD4BF" stroke-opacity="0.4" />
+  <text x="772" y="686" fill="#2DD4BF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">TEACHER-IN-THE-LOOP GATEKEEPER</text>
+  <text x="772" y="714" fill="#F0FDFA" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="600">AI Proposes · Teacher Decides before publishing to Student Knowledge Bank</text>
+  <rect x="772" y="738" width="210" height="44" rx="10" fill="#0D9488" />
+  <text x="802" y="765" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">✓ Approve &amp; Publish</text>
+  <rect x="998" y="738" width="150" height="44" rx="10" fill="#13262A" stroke="#1E3A3F" />
+  <text x="1032" y="765" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Edit Notes</text>
+  <rect x="1310" y="744" width="150" height="32" rx="16" fill="#10B981" fill-opacity="0.15" />
+  <text x="1332" y="765" fill="#34D399" font-family="monospace" font-size="12" font-weight="700">STATUS: VERIFIED</text>
+</svg>
+
