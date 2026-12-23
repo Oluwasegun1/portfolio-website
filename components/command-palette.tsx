@@ -45,7 +45,7 @@ export default function CommandPalette() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
 
   useEffect(() => {
     const handleKeyDown = (evt: KeyboardEvent) => {
@@ -127,12 +127,12 @@ export default function CommandPalette() {
           <CommandItem
             onSelect={() =>
               runCommand(() => {
-                setTheme(theme === "dark" ? "light" : "dark");
+                setTheme(resolvedTheme === "dark" ? "light" : "dark");
               })
             }
           >
-            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            <span>Toggle {theme === "dark" ? "light" : "dark"} mode</span>
+            {resolvedTheme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            <span>Toggle {resolvedTheme === "dark" ? "light" : "dark"} mode</span>
           </CommandItem>
           <CommandItem
             onSelect={() =>
